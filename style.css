@@ -55,7 +55,7 @@ a{color:var(--brass)}a:focus-visible,button:focus-visible,input:focus-visible+.m
 
 /* medal = icon + gradient ring (this is the tick button) */
 .tick{display:block;flex:none;position:relative;cursor:pointer}.tick input{position:absolute;opacity:0}
-.medal{--inset:11%;--clip:polygon(28% 0,72% 0,100% 28%,100% 72%,72% 100%,28% 100%,0 72%,0 28%);position:relative;display:block;width:5.2rem;height:5.2rem;border-radius:14px;filter:grayscale(1);opacity:.5;transition:filter .3s,opacity .3s}
+.medal{--inset:0%;--clip:circle(47%);position:relative;display:block;width:5.2rem;height:5.2rem;border-radius:14px;filter:grayscale(1);opacity:.5;transition:filter .3s,opacity .3s}
 .badge.got .medal{filter:none;opacity:1}
 .medal:not(.hasimg)::before{content:"";position:absolute;inset:var(--inset);background:var(--g);clip-path:var(--clip)}
 .medal .ic{position:absolute;left:var(--inset);top:var(--inset);width:calc(100% - 2*var(--inset));height:calc(100% - 2*var(--inset));object-fit:cover;clip-path:var(--clip)}
