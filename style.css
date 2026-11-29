@@ -60,8 +60,8 @@ a{color:var(--brass)}a:focus-visible,button:focus-visible,input:focus-visible+.m
 .medal:not(.hasimg)::before{content:"";position:absolute;inset:var(--inset);background:var(--g);clip-path:var(--clip)}
 .medal .ic{position:absolute;left:var(--inset);top:var(--inset);width:calc(100% - 2*var(--inset));height:calc(100% - 2*var(--inset));object-fit:cover;clip-path:var(--clip)}
 .medal .ic[hidden]{display:none}
-.medal .ring{position:absolute;inset:0;background:var(--g);-webkit-mask:url(progressfalse.png) center/100% 100% no-repeat;mask:url(progressfalse.png) center/100% 100% no-repeat}
-.medal .ring.p{-webkit-mask-image:url(progress.png);mask-image:url(progress.png)}
+.medal .ring{position:absolute;inset:0;background:var(--g);-webkit-mask:url(images/progressfalse.png) center/100% 100% no-repeat;mask:url(images/progressfalse.png) center/100% 100% no-repeat}
+.medal .ring.p{-webkit-mask-image:url(images/progress.png);mask-image:url(images/progress.png)}
 
 /* text */
 .txt{display:grid;gap:.1rem;min-width:0;flex:1}

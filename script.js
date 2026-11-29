@@ -52,7 +52,7 @@ function chunk(a,n){var r=[];for(var i=0;i<a.length;i+=n)r.push(a.slice(i,i+n));
 function thumbs(path,param,ids){return Promise.all(chunk(ids,100).map(function(c){return j(API.thumbs+path+"?"+param+"="+c.join(",")+"&size=150x150&format=Png&isCircular=false")})).then(function(rs){var m={};rs.forEach(function(r){(r.data||[]).forEach(function(d){if(d.imageUrl&&d.state==="Completed")m[String(d.targetId)]=d.imageUrl})});return m})}
 function setIcon(it,u){var im=it.img;im.onload=function(){im.hidden=false;it.med.classList.add("hasimg")};im.onerror=function(){im.hidden=true;it.med.classList.remove("hasimg")};im.src=u}
 function loadIcons(){var bi=[],ai=[];
-items.forEach(function(it){var k=it.asset?"a"+it.asset:it.id?"b"+it.id:"";it.ik=k;if(!k)return;if(icons[k])return setIcon(it,icons[k]);var L=it.asset?ai:bi,v=it.asset||it.id;if(L.indexOf(v)<0)L.push(v)});
+items.forEach(function(it){if(it.local){it.ik="";return setIcon(it,it.local)}var k=it.asset?"a"+it.asset:it.id?"b"+it.id:"";it.ik=k;if(!k)return;if(icons[k])return setIcon(it,icons[k]);var L=it.asset?ai:bi,v=it.asset||it.id;if(L.indexOf(v)<0)L.push(v)});
 function fill(p,m){var any=false;items.forEach(function(it){if(!it.ik||it.ik.charAt(0)!==p)return;var u=m[it.ik.slice(1)];if(u&&!icons[it.ik]){icons[it.ik]=u;any=true;setIcon(it,u)}});if(any)try{localStorage.setItem(IK,JSON.stringify(icons))}catch(e){}}
 if(bi.length)thumbs("/v1/badges/icons","badgeIds",bi).then(function(m){fill("b",m)}).catch(function(){});
 if(ai.length)thumbs("/v1/assets","assetIds",ai).then(function(m){fill("a",m)}).catch(function(){}).then(function(){items.forEach(function(it){if(it.asset&&!it.img.getAttribute("src"))setIcon(it,"https://www.roblox.com/asset-thumbnail/image?assetId="+it.asset+"&width=150&height=150&format=png")})})}
@@ -64,13 +64,13 @@ var names=ORDER.filter(function(c){return cats[c]}).concat(Object.keys(cats).fil
 var ch=document.getElementById("chips");
 ch.innerHTML='<button class="chip on" data-c="all">All ('+data.length+')</button>'+names.map(function(c){return '<button class="chip" data-c="'+esc(c)+'">'+esc(c)+' ('+cats[c]+')</button>'}).join("")+'<button class="chip" data-c="gold">★ Progress</button><button class="chip" data-c="todo">Not collected</button>';
 ch.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;ch.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on");cat=b.dataset.c;apply()});
-data.forEach(function(b){var c=fix(b.Category||"Unlisted"),key=c+"|"+b.Title,g=b.Guide&&b.Guide!=="N/A"?b.Guide:"",desc=b.Desc&&b.Desc!=="N/A"?b.Desc:"",gold=b.Progress==="true",id=Number(b.BadgeId)>1000?String(b.BadgeId):"",asset=(/rbxassetid:\/\/(\d+)/.exec(b.Icon||"")||[])[1]||"";
+data.forEach(function(b){var c=fix(b.Category||"Unlisted"),key=c+"|"+b.Title,g=b.Guide&&b.Guide!=="N/A"?b.Guide:"",desc=b.Desc&&b.Desc!=="N/A"?b.Desc:"",gold=b.Progress==="true",id=Number(b.BadgeId)>1000?String(b.BadgeId):"",asset=(/rbxassetid:\/\/(\d+)/.exec(b.Icon||"")||[])[1]||"",local=b.Icon&&!/rbxassetid/.test(b.Icon)&&b.Icon!=="N/A"?(b.Icon.indexOf("/")<0?"images/":"")+b.Icon:"";
 var tg='background:'+grad(b.Gradient)+';-webkit-background-clip:text;background-clip:text;color:transparent';
 var li=document.createElement("li");li.className="badge";
 li.innerHTML='<div class="card"><label class="tick"><input type="checkbox" aria-label="Collected: '+esc(b.Title)+'"><span class="medal" style="--g:'+grad(b.Gradient)+'" aria-hidden="true"><img class="ic" alt="" hidden><span class="ring'+(gold?' p':'')+'"></span></span></label><span class="txt"><span class="head">'+(id?'<a class="t" style="'+tg+'" href="https://www.roblox.com/badges/'+id+'" target="_blank" rel="noopener">'+esc(b.Title)+'</a><a class="ext" href="https://www.roblox.com/badges/'+id+'" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">'+EXT+'</a>':'<b class="t" style="'+tg+'">'+esc(b.Title)+'</b>')+'</span><span class="how">'+esc(desc||g||"No details yet.")+'</span>'+(desc&&g?'<em>'+esc(g)+'</em>':'')+'<span class="meta">'+esc(c)+'</span></span>'+(gold?'<span class="star" title="Counts toward your progress">\u2605 Progress</span>':'')+'</div>';
 var cb=li.querySelector("input");cb.checked=!!saved[key];
 cb.addEventListener("change",function(){if(cb.checked)saved[key]=1;else delete saved[key];save();apply()});
-list.appendChild(li);items.push({key:key,cat:c,el:li,id:id,asset:asset,med:li.querySelector(".medal"),img:li.querySelector(".ic"),gold:gold,s:(b.Title+" "+g+" "+desc).toLowerCase()})});
+list.appendChild(li);items.push({key:key,cat:c,el:li,id:id,asset:asset,local:local,med:li.querySelector(".medal"),img:li.querySelector(".ic"),gold:gold,s:(b.Title+" "+g+" "+desc).toLowerCase()})});
 f.addEventListener("input",apply);loadIcons();
 document.getElementById("who-go").addEventListener("click",check);
 document.getElementById("who").addEventListener("keydown",function(e){if(e.key==="Enter")check()});
