@@ -46,7 +46,7 @@ say("Checking…");
 getUser(q).then(function(u){return owned(u.id,ids).catch(function(){return ownedPaged(u.id)}).then(function(s){var n=0,t=0;
 items.forEach(function(it){if(!it.id)return;t++;if(s[it.id]){saved[it.key]=1;n++}else delete saved[it.key]});
 save();apply();say(u.name+" has "+n+" of the "+t+" badges that can be checked. Badges without a Roblox ID can't be checked and were left alone.")})})
-.catch(function(e){say(e&&e.message==="nouser"?"No Roblox user found with that name.":"Could not reach Roblox ("+(e&&e.message||"network error")+"). The lookup service may be busy or blocked.")})}
+.catch(function(e){say(e&&e.message==="nouser"?"No Roblox user found with that name.":(WORKER?"Could not reach Roblox ("+(e&&e.message||"network error")+"). The lookup service may be busy or blocked.":"The Roblox lookup isn't set up yet. The site owner needs to deploy worker.js and put its URL in WORKER at the top of script.js."))})}
 var IK="doors-icons-v1",icons={};try{icons=JSON.parse(localStorage.getItem(IK)||"{}")}catch(e){}
 function chunk(a,n){var r=[];for(var i=0;i<a.length;i+=n)r.push(a.slice(i,i+n));return r}
 function thumbs(path,param,ids){return Promise.all(chunk(ids,100).map(function(c){return j(API.thumbs+path+"?"+param+"="+c.join(",")+"&size=150x150&format=Png&isCircular=false")})).then(function(rs){var m={};rs.forEach(function(r){(r.data||[]).forEach(function(d){if(d.imageUrl&&d.state==="Completed")m[String(d.targetId)]=d.imageUrl})});return m})}
