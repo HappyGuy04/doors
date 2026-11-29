@@ -46,3 +46,8 @@ footer{border-top:1px solid var(--line);padding:1.5rem clamp(1rem,4vw,3rem);colo
 .txt .t{font:700 1.15rem Fraunces,serif;overflow-wrap:anywhere;color:var(--paper);text-decoration:none}.badge.got .t{color:var(--brass)}
 a.t::after{content:"";position:absolute;inset:0}a.t:hover{text-decoration:underline}a.t:focus-visible{outline:3px solid var(--brass);outline-offset:-3px}
 .star{z-index:1;pointer-events:none}
+
+/* name gradient + description/guide swap */
+.txt .t{justify-self:start}
+a.t:hover{text-decoration-color:var(--paper)}
+.txt em{font-style:normal;font-size:.9rem}

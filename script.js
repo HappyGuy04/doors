@@ -12,8 +12,8 @@ shinyred:[["ffffff",0],["ffd6d6",42],["ff6868",57],["ff4141",100]],rush:[["7d97c
 holidaycool:[["ffc5c6",0],["dbcb90",20],["e9b88f",41],["b7eeff",56],["42ffb7",72],["b9ffa4",100]],escapehollow:[["ff3131",0],["8243ff",61],["384994",100]],thhard:[["ef7d69",0],["ef735d",100]],
 thadventure:[["fece92",0],["fe8c25",100]],thvoid:[["fefefe",0],["4b4b4b",100]],utg:[["ffffff",0],["f3feff",29],["a5f6ff",49],["8299ff",63],["ed888e",81],["ff6c6c",100]],
 groupmember:[["f4ffa9",0],["7caeff",50],["eec37e",100]],special:[["f4ffa9",0],["f1c5ff",30],["b6eaf5",61],["ff4e9e",100]]};
-function grad(n){var s=G[String(n||"").toLowerCase().replace(/\s+/g,"")]||G.default;
-if(s.length===1)return "#"+s[0][0];var a=/archives|stairwell/i.test(n||"")?"135deg":"180deg";
+function grad(n,ang){var s=G[String(n||"").toLowerCase().replace(/\s+/g,"")]||G.default;
+if(s.length===1)return "#"+s[0][0];var a=ang||(/archives|stairwell/i.test(n||"")?"135deg":"180deg");
 return "linear-gradient("+a+","+s.map(function(x){return "#"+x[0]+" "+x[1]+"%"}).join(",")+")"}
 function parse(t){var out=[];t.split("\n").forEach(function(l){if(!/^\s*\{\s*BadgeId/.test(l))return;var o={},re=/(\w+)\s*=\s*("(?:[^"\\]|\\.)*"|[^,}\s]+)/g,m;
 while((m=re.exec(l))){var v=m[2];o[m[1]]=v.charAt(0)==='"'?v.slice(1,-1).replace(/\\"/g,'"'):v}
@@ -53,9 +53,10 @@ var names=ORDER.filter(function(c){return cats[c]}).concat(Object.keys(cats).fil
 var ch=document.getElementById("chips");
 ch.innerHTML='<button class="chip on" data-c="all">All ('+data.length+')</button>'+names.map(function(c){return '<button class="chip" data-c="'+esc(c)+'">'+esc(c)+' ('+cats[c]+')</button>'}).join("")+'<button class="chip" data-c="gold">★ Progress</button><button class="chip" data-c="todo">Not collected</button>';
 ch.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;ch.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on");cat=b.dataset.c;apply()});
-data.forEach(function(b){var c=fix(b.Category||"Unlisted"),key=c+"|"+b.Title,g=b.Guide&&b.Guide!=="N/A"?b.Guide:"No details yet.",desc=b.Desc&&b.Desc!=="N/A"?b.Desc:"",gold=b.Progress==="true",id=Number(b.BadgeId)>1000?String(b.BadgeId):"";
+data.forEach(function(b){var c=fix(b.Category||"Unlisted"),key=c+"|"+b.Title,g=b.Guide&&b.Guide!=="N/A"?b.Guide:"",desc=b.Desc&&b.Desc!=="N/A"?b.Desc:"",gold=b.Progress==="true",id=Number(b.BadgeId)>1000?String(b.BadgeId):"";
+var tg='background:'+grad(b.Gradient,"90deg")+';-webkit-background-clip:text;background-clip:text;color:transparent';
 var li=document.createElement("li");li.className="badge";
-li.innerHTML='<div class="card">'+(gold?'<span class="star" title="Counts toward your progress">★</span>':'')+'<label class="tick"><input type="checkbox" aria-label="Collected: '+esc(b.Title)+'"><span class="medal" style="background:'+grad(b.Gradient)+'" aria-hidden="true"></span></label><span class="txt">'+(id?'<a class="t" href="https://www.roblox.com/badges/'+id+'" target="_blank" rel="noopener">'+esc(b.Title)+'</a>':'<b class="t">'+esc(b.Title)+'</b>')+'<span class="how">'+esc(g)+'</span>'+(desc?'<em>'+esc(desc)+'</em>':'')+'<span class="meta">'+esc(c)+'</span></span></div>';
+li.innerHTML='<div class="card">'+(gold?'<span class="star" title="Counts toward your progress">★</span>':'')+'<label class="tick"><input type="checkbox" aria-label="Collected: '+esc(b.Title)+'"><span class="medal" style="background:'+grad(b.Gradient)+'" aria-hidden="true"></span></label><span class="txt">'+(id?'<a class="t" style="'+tg+'" href="https://www.roblox.com/badges/'+id+'" target="_blank" rel="noopener">'+esc(b.Title)+'</a>':'<b class="t" style="'+tg+'">'+esc(b.Title)+'</b>')+'<span class="how">'+esc(desc||g||"No details yet.")+'</span>'+(desc&&g?'<em>'+esc(g)+'</em>':'')+'<span class="meta">'+esc(c)+'</span></span></div>';
 var cb=li.querySelector("input");cb.checked=!!saved[key];
 cb.addEventListener("change",function(){if(cb.checked)saved[key]=1;else delete saved[key];save();apply()});
 list.appendChild(li);items.push({key:key,cat:c,el:li,id:id,gold:gold,s:(b.Title+" "+g+" "+desc).toLowerCase()})});
