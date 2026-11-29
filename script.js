@@ -24,7 +24,7 @@ try{saved=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 function save(){try{localStorage.setItem(K,JSON.stringify(saved))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fix(c){return c==="Upcomming"?"Upcoming":c}
-var WORKER="";var API=WORKER?{badges:WORKER+"/badges",users:WORKER+"/users",thumbs:WORKER+"/thumbnails"}:{badges:"https://badges.roproxy.com",users:"https://users.roproxy.com",thumbs:"https://thumbnails.roproxy.com"};
+var WORKER="https://doors.isaac-brooks-mc.workers.dev";var API=WORKER?{badges:WORKER+"/badges",users:WORKER+"/users",thumbs:WORKER+"/thumbnails"}:{badges:"https://badges.roproxy.com",users:"https://users.roproxy.com",thumbs:"https://thumbnails.roproxy.com"};
 function apply(){var v=f.value.trim().toLowerCase(),n=0,done=0,gt=0,gd=0;
 items.forEach(function(it){var on=!!saved[it.key];if(on)done++;if(it.gold){gt++;if(on)gd++}
 var ok=(cat==="all"||(cat==="todo"?!on:cat==="gold"?it.gold:it.cat===cat))&&it.s.indexOf(v)>-1;it.el.hidden=!ok;if(ok)n++;it.el.classList.toggle("got",on)});
