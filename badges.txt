@@ -1,7 +1,7 @@
 	{ BadgeId = 2127715318, Title = "Welcome", Desc = "Enjoy your stay!", Guide = "Join for the first time.", Category = "General", Progress = true },
 	{ BadgeId = 2127965744, Title = "Group Member", Desc = "You're one with the cool kids now!", Guide = "Join the LSPLASH group!", Category = "General", Progress = true, Gradient = "groupmember" },
 	{ BadgeId = 2127964863, Title = "Buddy System", Desc = "Everything's better with friends!", Guide = "Play a run with a friend.", Category = "General", Progress = true, Gradient = "unique" },
-	{ BadgeId = 2127965819, Icon = "rbxassetid://125596073160762", Title = "Back From The Dead", Desc = "I have unfinished business.", Guide = "Revive yourself.", Category = "General", Progress = true, Gradient = "unique" },
+	{ BadgeId = 2127965819, Icon = "backfromthedeadnew.png", Title = "Back From The Dead", Desc = "I have unfinished business.", Guide = "Revive yourself.", Category = "General", Progress = true, Gradient = "unique" },
 	{ BadgeId = 2133600691, Title = "In Plain Sight", Desc = "Quick, behind that lamp!", Guide = "Hide from an entity by staying out of sight.", Category = "General", Progress = true, Gradient = "unique" },
 	{ BadgeId = 2127965852, Title = "One Of Many", Desc = "You're just getting started.", Guide = "Encounter your first death.", Category = "General", Progress = true },
 	{ BadgeId = 2639935491453645, Title = "Picking Flowers", Desc = "Still got it!", Guide = "Have Grampy create a Lotus for you.", Category = "General", Progress = true, Gradient = "unique" },
@@ -32,8 +32,10 @@
 	{ BadgeId = 2188278828471393, Title = "Dust To Dust", Desc = "Straight from the source!", Guide = "Obtain Stardust from a Scrapper.", Category = "General", Progress = false, Gradient = "stairwell" },
 	{ BadgeId = 2639886537747907, Title = "Garage Sale", Desc = "No refunds.", Guide = "Open a garage with a Garage Key.", Category = "General", Progress = false, Gradient = "stairwell" },
 	{ BadgeId = 1563321829226488, Title = "Clay World", Desc = "It was a little overdone anyway.", Guide = "Scrap a Ceramic Stem.", Category = "General", Progress = false, Gradient = "stairwell" },
-	{ BadgeId = 49, Icon = "rbxassetid://104783275024617", Title = "QA Tester", Desc = "Get back to work! I said get back to work!", Guide = "Test stuff.", Category = "General", Progress = false, Hidden = false, Gradient = "special" },
-	{ BadgeId = 50, Icon = "rbxassetid://74233413136014", Title = "Content Creator", Desc = "Hello once again, audience!", Guide = "Be part of the DOORS Content Creator program. <3", Category = "General", Progress = false, Hidden = false, Gradient = "special" },
+	{ BadgeId = 49, Icon = "qatester.png", Title = "QA Tester", Desc = "Get back to work! I said get back to work!", Guide = "Test stuff.", Category = "General", Progress = false, Hidden = false, Gradient = "special" },
+	{ BadgeId = 50, Icon = "contentcreator.png", Title = "Content Creator", Desc = "Hello once again, audience!", Guide = "Be part of the DOORS Content Creator program. <3", Category = "General", Progress = false, Hidden = false, Gradient = "special" },
+
+
 	{ BadgeId = 2127965932, Title = "Out Of My Way", Desc = "I'm walkin' here!", Guide = "Successfully survive Rush.", Category = "Entities", Progress = true, Gradient = "survive" },
 	{ BadgeId = 2127965951, Title = "You Can Run", Desc = "But you can't um... um... uhh...", Guide = "Successfully run from Seek.", Category = "Entities", Progress = true, Gradient = "survive" },
 	{ BadgeId = 2127966064, Title = "I See You", Desc = "Peek-a-boo!", Guide = "Dodge Screech's attack.", Category = "Entities", Progress = true, Gradient = "survive" },
@@ -75,6 +77,8 @@
 	{ BadgeId = 1458783363273047, Title = "Who Am I?", Desc = "Of course I remember my own name...", Guide = "Try to remember.", Category = "Entities", Progress = false },
 	{ BadgeId = 657088209891725, Title = "Conga Line", Desc = "Hey! Chachacha... Hey!", Guide = "Be followed by 3 instances of Noise at once.", Category = "Entities", Progress = false, Gradient = "stairwell" },
 	{ BadgeId = 2385498449030377, Title = "Friend Ball", Desc = "I... I don't really want this.", Guide = "Give the hooded figure in The Stairwell a pet.", Category = "Entities", Progress = false, Gradient = "stairwell" },
+
+
 	{ BadgeId = 545021187316849, Title = "A Bone To Pick", Desc = "I wonder what's behind here?", Guide = "Open a Skull Lock with a Skeleton Key.", Category = "Items", Progress = true, Gradient = "unique" },
 	{ BadgeId = 96598251144845, Title = "Improvise", Desc = "I... guess that works.", Guide = "Shove a Lockpick in a Generator and call it a day.", Category = "Items", Progress = true, Gradient = "unique" },
 	{ BadgeId = 4383194222748587, Title = "D'oh!", Desc = "Nut!", Guide = "Eat a Donut.", Category = "Items", Progress = false, Gradient = "unique" },
@@ -90,6 +94,8 @@
 	{ BadgeId = 345152883716556, Title = "Emancipation Customization", Desc = "Four doors and seven knobs ago...", Guide = "Place a peculiar hat on a distinguished individual.", Category = "Items", Progress = false, Gradient = "stairwell" },
 	{ BadgeId = 3706034782299809, Title = "Cracked Gamer", Desc = "So Hard-boiled!", Guide = "Start and beat Egg during any chase sequence.", Category = "Items", Progress = false, Gradient = "stairwell" },
 	{ BadgeId = 345152883716556, Title = "Flash Point", Desc = "That was fire.", Guide = "Successfully light a Flare in under a second.", Category = "Items", Progress = false, Gradient = "stairwell" },
+
+
 	{ BadgeId = 2133603375, Title = "Rock Bottom", Desc = "This is just the beginning.", Guide = "Escape The Hotel.", Category = "Floors", Progress = true, Gradient = "escape" },
 	{ BadgeId = 2542480544292225, Title = "Detour", Desc = "I think I'm lost.", Guide = "Enter a subfloor. Receive their acknowledgment.", Category = "Floors", Progress = true, Gradient = "unique" },
 	{ BadgeId = 4490354459349084, Title = "Around Back", Desc = "Could you check the back?", Guide = "Enter The Backdoor.", Category = "Floors", Progress = true, Gradient = "unique" },
@@ -103,6 +109,8 @@
 	{ BadgeId = 419100379409312, Title = "Going Down", Desc = "I don't think I'm supposed to see this...", Guide = "Enter The Stairwell.", Category = "Floors", Progress = true, Gradient = "stairwell" },
 	{ BadgeId = 4422865120861029, Title = "Going Up", Desc = "Better than using the stepmill.", Guide = "Escape The Stairwell.", Category = "Floors", Progress = true, Gradient = "stairwell" },
 	{ BadgeId = 1688524157566786, Title = "Stair Master", Desc = "Leg Day never ends...", Guide = "Loop The Stairwell.", Category = "Floors", Progress = true, Gradient = "stairwell" },
+
+
 	{ BadgeId = 2133599257, Title = "Evil Be Gone", Desc = "I banish thee!", Guide = "Use a Crucifix successfully.", Category = "Crucifix", Progress = true, Gradient = "unique" },
 	{ BadgeId = 2133599454, Title = "Stay Out Of My Way", Desc = "You're not that guy, pal.", Guide = "Use a Crucifix against Rush.", Category = "Crucifix", Progress = true, Gradient = "crucifix" },
 	{ BadgeId = 2133599605, Title = "Unbound", Desc = "Shut up, thanks.", Guide = "Use a Crucifix against Ambush.", Category = "Crucifix", Progress = true, Gradient = "crucifix" },
@@ -137,24 +145,30 @@
 	{ BadgeId = 2112578033808227, Title = "Star Employee", Desc = "Do you know how long it took me to get that?", Guide = "Successfully organize the Mail Room, after giving Honcho something it shouldn't have.", Category = "Challenges", Progress = true, Gradient = "escapeunique" },
 	{ BadgeId = 942682578235567, Title = "Taking Candy From Abe", Desc = "-aby! Eh? Kinda worked!", Guide = "Rack up 10 thousand total Candy from Sir Abe's Candy Vault.", Category = "Challenges", Progress = false, Gradient = "Surviverare" },
 	{ BadgeId = 1616003504792374, Title = "Storage Wars", Desc = "A thousand is the best I can do.", Guide = "Bargain 1000+ Gold from the hooded figure in The Stairwell", Category = "Challenges", Progress = false, Gradient = "stairwell" },
-		{ BadgeId = 0, Icon = "rbxassetid://103707208075509", Title = "Winner Winner", Desc = "You're a loser who sits and cries!", Guide = "Win 10 rounds of BATTLE Mode.", Category = "Battle", Progress = false, Gradient = "battlecool" },
-	{ BadgeId = 0, Icon = "rbxassetid://95438908678464", Title = "In Plain Sight 2", Desc = "Smile, your death will be on camera.", Guide = "Win a round of BATTLE Mode while never hiding at all.", Category = "Battle", Progress = false, Gradient = "battlecool" },
+
+
 	{ BadgeId = 1381568812418413, Title = "Winner", Desc = "Congratulations! You win!", Guide = "Win a round of BATTLE Mode in 1st place.", Category = "Battle", Progress = false, Gradient = "battle" },
+	{ BadgeId = 0, Icon = "winnerwinner.png", Title = "Winner Winner", Desc = "You're a loser who sits and cries!", Guide = "Win 10 rounds of BATTLE Mode.", Category = "Battle", Progress = false, Gradient = "battlecool" },
+	{ BadgeId = 0, Icon = "inplainsight2.png", Title = "In Plain Sight 2", Desc = "Smile, your death will be on camera.", Guide = "Win a round of BATTLE Mode while never hiding at all.", Category = "Battle", Progress = false, Gradient = "battlecool" },
 	{ BadgeId = 261059343299567, Title = "Pointers", Desc = "That's a good point!", Guide = "Gain 2500 points in one BATTLE Mode round.", Category = "Battle", Progress = false, Gradient = "battle" },
-	{ BadgeId = 0, Icon = "rbxassetid://127863254700079", Title = "High Roller", Desc = "Whelp. Point proven.", Guide = "Gain 5000 points in one BATTLE Mode round.", Category = "Battle", Progress = false, Gradient = "battlecool" },
-	{ BadgeId = 0, Icon = "rbxassetid://79871696684097", Title = "A Triple", Desc = "Oh baby!", Guide = "Eliminate 3 other players in a round of BATTLE Mode. Assists count.", Category = "Battle", Progress = false, Gradient = "battle" },
-	{ BadgeId = 0, Icon = "rbxassetid://94857196645978", Title = "Party Wipe", Desc = "But when I... win a 7v1.", Guide = "Eliminate 7 players in a BATTLE Mode round. Assists count.", Category = "Battle", Progress = false, Gradient = "battle" },
-	{ BadgeId = 0, Icon = "rbxassetid://121026392061383", Title = "Finders Keepers", Desc = "Mine mine mine mine mine!", Guide = "Eliminate a player in one BATTLE Mode round by stealing a nearby hiding spot.", Category = "Battle", Progress = false, Gradient = "battle" },
-	{ BadgeId = 0, Icon = "rbxassetid://102016738738003", Title = "The One Who Dealt It", Desc = "I'VE GOT AN IDEA!", Guide = "Eliminate a player by triggering Firedamp in one BATTLE Mode round.", Category = "Battle", Progress = false, Gradient = "battle" },
-	{ BadgeId = 0, Icon = "rbxassetid://127623406991867", Title = "Ring Out", Desc = "KO!", Guide = "Fling a player out of bounds with Boxing Gloves in one BATTLE Mode round.", Category = "Battle", Progress = false, Gradient = "battle" },
-	{ BadgeId = 0, Icon = "rbxassetid://123290331408671", Title = "Potassium Power", Desc = "Stop Everything", Guide = "Have at least two players slip on your Nanner Peel in a BATTLE Mode round.", Category = "Battle", Progress = false, Gradient = "battle" },
-	{ BadgeId = 0, Icon = "rbxassetid://107828951999339", Title = "Battler", Desc = "The game board is yours.", Guide = "Eliminate 100 players in total in BATTLE Mode.", Category = "Battle", Progress = false, Gradient = "battlecool" },
+	{ BadgeId = 0, Icon = "highroller.png", Title = "High Roller", Desc = "Whelp. Point proven.", Guide = "Gain 5000 points in one BATTLE Mode round.", Category = "Battle", Progress = false, Gradient = "battlecool" },
+	{ BadgeId = 0, Icon = "atriple.png", Title = "A Triple", Desc = "Oh baby!", Guide = "Eliminate 3 other players in a round of BATTLE Mode. Assists count.", Category = "Battle", Progress = false, Gradient = "battle" },
+	{ BadgeId = 0, Icon = "partywipe.png", Title = "Party Wipe", Desc = "But when I... win a 7v1.", Guide = "Eliminate 7 players in a BATTLE Mode round. Assists count.", Category = "Battle", Progress = false, Gradient = "battle" },
+	{ BadgeId = 0, Icon = "finderskeepers.png", Title = "Finders Keepers", Desc = "Mine mine mine mine mine!", Guide = "Eliminate a player in one BATTLE Mode round by stealing a nearby hiding spot.", Category = "Battle", Progress = false, Gradient = "battle" },
+	{ BadgeId = 0, Icon = "theonewhodealtit.png", Title = "The One Who Dealt It", Desc = "I'VE GOT AN IDEA!", Guide = "Eliminate a player by triggering Firedamp in one BATTLE Mode round.", Category = "Battle", Progress = false, Gradient = "battle" },
+	{ BadgeId = 0, Icon = "ringout.png", Title = "Ring Out", Desc = "KO!", Guide = "Fling a player out of bounds with Boxing Gloves in one BATTLE Mode round.", Category = "Battle", Progress = false, Gradient = "battle" },
+	{ BadgeId = 0, Icon = "potassiumpower.png", Title = "Potassium Power", Desc = "Stop Everything", Guide = "Have at least two players slip on your Nanner Peel in a BATTLE Mode round.", Category = "Battle", Progress = false, Gradient = "battle" },
+	{ BadgeId = 0, Icon = "battler.png", Title = "Battler", Desc = "The game board is yours.", Guide = "Eliminate 100 players in total in BATTLE Mode.", Category = "Battle", Progress = false, Gradient = "battlecool" },
+
+
 	{ BadgeId = 2636238145372790, Title = "MACHINE LEARNING", Desc = "EXCELLENT.", Guide = "Win any Daily Run. Retries count.", Category = "Visions", Progress = true, Gradient = "vision" },
 	{ BadgeId = 2770087226375143, Title = "CLEAN RUN", Desc = "TRULY EXCELLENT.", Guide = "Win any Daily Run on your first attempt.", Category = "Visions", Progress = true, Gradient = "vision" },
 	{ BadgeId = 338904710825126, Title = "PARALLEL PROCESSING", Desc = "THREADS SYNCHRONIZED.", Guide = "Win any Daily Run with other players. Retries count.", Category = "Visions", Progress = true, Gradient = "vision" },
 	{ BadgeId = 1063845873279495, Title = "LOW LATENCY", Desc = "RESPONSE TIME: OPTIMAL.", Guide = "Win any Daily Run in under 5 minutes. Retries count.", Category = "Visions", Progress = true, Gradient = "vision" },
 	{ BadgeId = 2867925373582154, Title = "UPTIME", Desc = "DO NOT DISCONNECT", Guide = "Keep up a Daily Streak for 7 days.", Category = "Visions", Progress = true, Gradient = "vision" },
-	{ BadgeId = 0, Icon = "rbxassetid://106681080513163", Title = "Everything Everywhere All At Once", Desc = "Random @#%!%*@# go!", Guide = "Successfully escape The Hotel in the CHAOS Vision. If using livestream integration, requires at least 3 voters each poll.", Category = "Visions", Progress = false, Gradient = "glitchpurple" },
+	{ BadgeId = 0, Icon = "everythingeverywhereallatonce.png", Title = "Everything Everywhere All At Once", Desc = "Random @#%!%*@# go!", Guide = "Successfully escape The Hotel in the CHAOS Vision. If using livestream integration, requires at least 3 voters each poll.", Category = "Visions", Progress = false, Gradient = "glitchpurple" },
+
+
 	{ BadgeId = 1812889797307008, Title = "Truer Tower Hero", Desc = "Bramble.. more like.. Scramble!", Guide = "Defeat Bramble on Hard Mode in the Tower Heroes x DOORS event.", Category = "Collab", Progress = false, Gradient = "thquest" },
 	{ BadgeId = 2346123842218276, Title = "We Out Here", Desc = "The Outdoors got... out.. floored!", Guide = "Complete The Outdoors Story Quest in the Tower Heroes x DOORS event.", Category = "Collab", Progress = false, Gradient = "thquest" },
 	{ BadgeId = 2148287434, Title = "Tower Hero", Desc = "El Goblino meta.", Guide = "Play the Tower Heroes x DOORS event and complete El Goblino's Quest.", Category = "Collab", Progress = false, Gradient = "thquest" },
@@ -165,7 +179,9 @@
 	{ BadgeId = 3008710295859896, Title = "[🎃]The Haunted Realm", Desc = "N/A", Guide = "N/A", Category = "Collab", Progress = false },
 	{ BadgeId = 1038353594920511, Title = "[🎃]Defeated Carvantula", Desc = "N/A", Guide = "N/A", Category = "Collab", Progress = false },
 	{ BadgeId = 2155835520478977, Title = "Escaped Illuseer's Domain", Desc = "N/A", Guide = "N/A", Category = "Collab", Progress = false },
-	{ BadgeId = 2004308386837501, Title = "CERTIFIED RUSH FAN", Desc = "Okay you can leave now", Guide = "Beat RUSH MODE!! Made by me ItsThump!!", Category = "Events", Progress = false, Gradient = "rush" },
+
+
+	{ BadgeId = 2004308386837501, Icon = "certifiedrushfan.png", Title = "CERTIFIED RUSH FAN", Desc = "Okay you can leave now", Guide = "Beat RUSH MODE!! Made by me ItsThump!!", Category = "Events", Progress = false, Gradient = "rush" },
 	{ BadgeId = 1226198493522527, Title = "[Bloxfest] Double Feature", Desc = "TEMPORARY. WILL BE SHORTLY REMOVED!", Guide = "Escape Hotel & Mines with some restrictions.", Category = "Events", Progress = false, Gradient = "glitchpurple" },
 	{ BadgeId = 1612732317196428, Title = "Trick Or Treat!", Desc = "Give me something good to eat!", Guide = "Knock on 30 Treater doors in Trick or Treat 2025.", Category = "Events", Progress = false, Gradient = "scary" },
 	{ BadgeId = 3486469704663455, Title = "Far From Home", Desc = "I think we should head back now.", Guide = "Reach Room 50 in Trick Or Treat 2025.", Category = "Events", Progress = false, Gradient = "scary2" },
@@ -173,14 +189,16 @@
 	{ BadgeId = 2167171038640571, Title = "Sugar Rush", Desc = "WHOOO!!!", Guide = "Eat 100 Candy during the 2024 Trick Or Treat.", Category = "Events", Progress = false, Gradient = "scary" },
 	{ BadgeId = 817945551063050, Title = "Sugar Crash", Desc = "Maybe I've had too much... What do you think?", Guide = "Eat 500 Candy during the 2024 Trick Or Treat.", Category = "Events", Progress = false, Gradient = "scary2" },
 	{ BadgeId = 4188765071147357, Title = "Silent Night", Desc = "What a fright!", Guide = "Complete the Vision of Cringle's Workshop during the 2025 holidays.", Category = "Events", Progress = false, Gradient = "holiday" },
-	{ BadgeId = 0, Icon = "rbxassetid://82948554684736", Title = "Holiday Spirit", Desc = "The most wonderful time of the year!", Guide = "Gift anything from the Store with Robux during the 2025 holidays.", Category = "Events", Progress = false, Gradient = "holidaycool" },
-	{ BadgeId = 446899243741856, Title = "Hardstuck (UNABLE TO TRACK RANK)", Desc = "So... this is ELO hell.", Guide = "Reach STARTER Rank in RANKED! Displays your actual rank.", Category = "Events", Progress = false, Gradient = "battle" },
-	{ BadgeId = 1253918446997249, Title = "Sweet Deceit", Desc = "Aw, come on. That'll buff right out!", Guide = "Escape Sir Abe's Candy Vault.", Category = "Events", Progress = false, Gradient = "scary" },
+	{ BadgeId = 0, Icon = "holidayspirit.png", Title = "Holiday Spirit", Desc = "The most wonderful time of the year!", Guide = "Gift anything from the Store with Robux during the 2025 holidays.", Category = "Events", Progress = false, Gradient = "holidaycool" },
+	{ BadgeId = 446899243741856, Title = "Hardstuck", Desc = "So... this is ELO hell.", Guide = "Reach STARTER Rank in RANKED! Displays your actual rank.", Category = "Events", Progress = false, Gradient = "battle" },
 	{ BadgeId = 2583617475301475, Title = "THE HUNT: First Edition", Desc = "Obtained during Roblox's THE HUNT: First Edition!", Guide = "Escape The Backdoor during THE HUNT: First Edition.", Category = "Events", Progress = false, Gradient = "escapeblue" },
-	{ BadgeId = 2143218889, Title = "Survival The Jeff The Killer", Desc = "That was a weird dream.", Guide = "Beat SUPER HARD MODE!! (April Fools 2023)", Category = "Events", Progress = false, Gradient = "shinyred" },
+	{ BadgeId = 1253918446997249, Title = "Sweet Deceit", Desc = "Aw, come on. That'll buff right out!", Guide = "Escape Sir Abe's Candy Vault.", Category = "Events", Progress = false, Gradient = "scary" },
+	{ BadgeId = 2143218889, Icon = "survivalthejeffthekiller.png", Title = "Survival The Jeff The Killer", Desc = "That was a weird dream.", Guide = "Beat SUPER HARD MODE!! (April Fools 2023)", Category = "Events", Progress = false, Gradient = "shinyred" },
 	{ BadgeId = 1318507127292914, Title = "Survive The Drakobloxxers", Desc = "SO RETRO!", Guide = "Beat RETRO MODE [SURVIVE THE DRAKOBLOXXERS] (April Fools 2024)", Category = "Events", Progress = false, Gradient = "shinyred" },
+
+
 	{ BadgeId = 2127966163, Title = "Rock Bottom (Before HOTEL+)", Desc = "This was only obtainable before the HOTEL+ update!", Guide = "Escape The Hotel.", Category = "Legacy", Progress = false, Gradient = "escape" },
-	{ BadgeId = 2133601870, Title = "Detour (Before The Outdoors)", Desc = "This was only obtainable before The Great Outdoors update!", Guide = "Enter a subfloor. Recieve their acknoledgement.", Category = "Legacy", Progress = false, Gradient = "unique" },
+	{ BadgeId = 2133601870, Icon = "detourbeforeoutdoors.png", Title = "Detour (Before The Outdoors)", Desc = "This was only obtainable before The Great Outdoors update!", Guide = "Enter a subfloor. Recieve their acknoledgement.", Category = "Legacy", Progress = false, Gradient = "unique" },
 	{ BadgeId = 2133601870, Title = "Roomy", Desc = "How gloomy!", Guide = "Enter The Rooms.", Category = "Legacy", Progress = false, Gradient = "unique" },
 	{ BadgeId = 2133603021, Title = "Back On Track", Desc = "That sucked... but hey, check out this cool flashlight!", Guide = "Escape The Rooms.", Category = "Legacy", Progress = false, Gradient = "escapeunique" },
 	{ BadgeId = 2133603122, Title = "A-1000", Desc = "I can't feel my legs.", Guide = "Reach the end of The Rooms.", Category = "Legacy", Progress = false, Gradient = "escapeinsane" },
