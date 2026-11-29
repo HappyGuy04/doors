@@ -18,31 +18,51 @@ return "linear-gradient("+a+","+s.map(function(x){return "#"+x[0]+" "+x[1]+"%"})
 function parse(t){var out=[];t.split("\n").forEach(function(l){if(!/^\s*\{\s*BadgeId/.test(l))return;var o={},re=/(\w+)\s*=\s*("(?:[^"\\]|\\.)*"|[^,}\s]+)/g,m;
 while((m=re.exec(l))){var v=m[2];o[m[1]]=v.charAt(0)==='"'?v.slice(1,-1).replace(/\\"/g,'"'):v}
 if(o.Title)out.push(o)});return out}
-var ORDER=["General","Entities","Items","Floors","Crucifix","Challenges","Battle","Visions","Collab","Events","Legacy","Unlisted"];
+var ORDER=["Extras","General","Entities","Items","Floors","Crucifix","Challenges","Battle","Visions","Collab","Events","Legacy","Upcoming","Unlisted","Untrackable"];
 var K="doors-badges-v2",saved={},cat="all",items=[],f=document.getElementById("f");
 try{saved=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 function save(){try{localStorage.setItem(K,JSON.stringify(saved))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fix(c){return c==="Upcomming"?"Upcoming":c}
-function apply(){var v=f.value.trim().toLowerCase(),n=0,done=0;
-items.forEach(function(it){var on=!!saved[it.key];if(on)done++;
-var ok=(cat==="all"||(cat==="todo"?!on:it.cat===cat))&&it.s.indexOf(v)>-1;it.el.hidden=!ok;if(ok)n++;it.el.classList.toggle("got",on)});
+var API={badges:"https://badges.roproxy.com",users:"https://users.roproxy.com"};
+function apply(){var v=f.value.trim().toLowerCase(),n=0,done=0,gt=0,gd=0;
+items.forEach(function(it){var on=!!saved[it.key];if(on)done++;if(it.gold){gt++;if(on)gd++}
+var ok=(cat==="all"||(cat==="todo"?!on:cat==="gold"?it.gold:it.cat===cat))&&it.s.indexOf(v)>-1;it.el.hidden=!ok;if(ok)n++;it.el.classList.toggle("got",on)});
 document.getElementById("none").hidden=n>0;
 document.getElementById("count").textContent=done+" of "+items.length+" collected";
+document.getElementById("gold").textContent="Gold star badges: "+gd+" of "+gt;
 document.getElementById("fill").style.width=(done/items.length*100)+"%"}
+function say(t){document.getElementById("who-msg").textContent=t}
+function j(u,o){return fetch(u,o).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function getUser(q){if(/^\d+$/.test(q))return Promise.resolve({id:q,name:"User "+q});
+return j(API.users+"/v1/usernames/users",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({usernames:[q],excludeBannedUsers:false})}).then(function(r){var u=r.data&&r.data[0];if(!u)throw new Error("nouser");return {id:String(u.id),name:u.name}})}
+function owned(uid,ids){var ch=[];for(var i=0;i<ids.length;i+=100)ch.push(ids.slice(i,i+100));
+return Promise.all(ch.map(function(c){return j(API.badges+"/v1/users/"+uid+"/badges/awarded-dates?badgeIds="+c.join(","))})).then(function(rs){var s={};rs.forEach(function(r){(r.data||[]).forEach(function(d){s[String(d.badgeId)]=1})});return s})}
+function check(){var q=document.getElementById("who").value.trim();if(!q)return say("Enter a Roblox username or user ID.");
+var ids=[],seen={};items.forEach(function(it){if(it.id&&!seen[it.id]){seen[it.id]=1;ids.push(it.id)}});
+say("Checking…");
+getUser(q).then(function(u){return owned(u.id,ids).then(function(s){var n=0,t=0;
+items.forEach(function(it){if(!it.id)return;t++;if(s[it.id]){saved[it.key]=1;n++}else delete saved[it.key]});
+save();apply();say(u.name+" has "+n+" of the "+t+" badges that can be checked. Badges without a Roblox ID can't be checked and were left alone.")})})
+.catch(function(e){say(e&&e.message==="nouser"?"No Roblox user found with that name.":"Could not reach Roblox. The lookup service may be busy or blocked. Try again in a minute.")})}
 function build(data){
+data=data.filter(function(b){return b.Hidden!=="true"});
 var cats={};data.forEach(function(b){var c=fix(b.Category||"Unlisted");cats[c]=(cats[c]||0)+1});
 var names=ORDER.filter(function(c){return cats[c]}).concat(Object.keys(cats).filter(function(c){return ORDER.indexOf(c)<0}));
 var ch=document.getElementById("chips");
-ch.innerHTML='<button class="chip on" data-c="all">All ('+data.length+')</button>'+names.map(function(c){return '<button class="chip" data-c="'+esc(c)+'">'+esc(c)+' ('+cats[c]+')</button>'}).join("")+'<button class="chip" data-c="todo">Not collected</button>';
+ch.innerHTML='<button class="chip on" data-c="all">All ('+data.length+')</button>'+names.map(function(c){return '<button class="chip" data-c="'+esc(c)+'">'+esc(c)+' ('+cats[c]+')</button>'}).join("")+'<button class="chip" data-c="gold">★ Gold star</button><button class="chip" data-c="todo">Not collected</button>';
 ch.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;ch.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on");cat=b.dataset.c;apply()});
-data.forEach(function(b){var c=fix(b.Category||"Unlisted"),key=c+"|"+b.Title,g=b.Guide&&b.Guide!=="N/A"?b.Guide:"No details yet.",desc=b.Desc&&b.Desc!=="N/A"?b.Desc:"";
+data.forEach(function(b){var c=fix(b.Category||"Unlisted"),key=c+"|"+b.Title,g=b.Guide&&b.Guide!=="N/A"?b.Guide:"No details yet.",desc=b.Desc&&b.Desc!=="N/A"?b.Desc:"",gold=b.Progress==="true",id=Number(b.BadgeId)>1000?String(b.BadgeId):"";
 var li=document.createElement("li");li.className="badge";
-li.innerHTML='<label><input type="checkbox"><span class="medal" style="background:'+grad(b.Gradient)+'" aria-hidden="true"></span><span class="txt"><b>'+esc(b.Title)+'</b><span class="how">'+esc(g)+'</span>'+(desc?'<em>'+esc(desc)+'</em>':'')+'<span class="meta">'+esc(c)+(Number(b.BadgeId)>1000?' · <a href="https://www.roblox.com/badges/'+Number(b.BadgeId)+'" target="_blank" rel="noopener">View on Roblox</a>':'')+'</span></span></label>';
+li.innerHTML='<label>'+(gold?'<span class="star" title="Counts toward the gold star">★</span>':'')+'<input type="checkbox"><span class="medal" style="background:'+grad(b.Gradient)+'" aria-hidden="true"></span><span class="txt"><b>'+esc(b.Title)+'</b><span class="how">'+esc(g)+'</span>'+(desc?'<em>'+esc(desc)+'</em>':'')+'<span class="meta">'+esc(c)+(id?' · <a href="https://www.roblox.com/badges/'+id+'" target="_blank" rel="noopener">View on Roblox</a>':'')+'</span></span></label>';
 var cb=li.querySelector("input");cb.checked=!!saved[key];
 cb.addEventListener("change",function(){if(cb.checked)saved[key]=1;else delete saved[key];save();apply()});
-list.appendChild(li);items.push({key:key,cat:c,el:li,s:(b.Title+" "+g+" "+desc).toLowerCase()})});
-f.addEventListener("input",apply);apply()}
+list.appendChild(li);items.push({key:key,cat:c,el:li,id:id,gold:gold,s:(b.Title+" "+g+" "+desc).toLowerCase()})});
+f.addEventListener("input",apply);
+document.getElementById("who-go").addEventListener("click",check);
+document.getElementById("who").addEventListener("keydown",function(e){if(e.key==="Enter")check()});
+document.getElementById("who-reset").addEventListener("click",function(){saved={};save();apply();say("All ticks cleared.")});
+apply()}
 fetch("badges.txt",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var d=parse(t);if(!d.length)throw 0;build(d)}).catch(function(){
 document.getElementById("count").textContent="Could not load badges.txt. Make sure it is uploaded next to badges.html and holds the badge list."});
 })();

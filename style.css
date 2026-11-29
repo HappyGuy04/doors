@@ -35,3 +35,7 @@ a{color:var(--brass)}a:focus-visible,button:focus-visible,input:focus-visible+.m
 .badge.got b{color:var(--brass)}#none{color:var(--dim)}
 footer{border-top:1px solid var(--line);padding:1.5rem clamp(1rem,4vw,3rem);color:var(--dim);font-size:.9rem}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.who{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 .4rem}.who input{flex:1 1 14rem;font:inherit;background:var(--wall);color:var(--paper);border:1px solid var(--line);border-radius:4px;padding:.6rem .8rem}
+.who .btn{border:0;font:inherit;font-weight:600;cursor:pointer;margin:0}#who-msg,#gold{margin:.2rem 0;color:var(--dim)}
+.badge label{position:relative}.star{position:absolute;top:.5rem;right:.8rem;color:var(--brass);font-size:1.1rem;opacity:.6}.badge.got .star{opacity:1}
