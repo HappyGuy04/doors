@@ -1,18 +1,48 @@
 (function(){
 var d=document.getElementById("door");if(d)d.addEventListener("click",function(){d.classList.toggle("open")});
 var list=document.getElementById("list");if(!list)return;
-var K="doors-badges",saved={};try{saved=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
-var items=[].slice.call(list.children),cat="all",f=document.getElementById("f");
+var G={default:[["b49a80",0]],unique:[["f4ffa9",0],["ff8f63",100]],survive:[["c7837a",0],["c76868",100]],surviverare:[["be97c7",0],["fe5d5d",100]],rareencounter:[["ff989a",0],["bb6aec",100]],
+crucifix:[["ffd7b7",0],["c8ff8d",20],["b2eaff",60],["a6b9e3",88],["ffd7b7",100]],crucifixrare:[["ffd7b7",0],["a9f4ff",25],["8eacff",61],["f4b8ff",79],["f4ca71",89],["8d645a",100]],
+escape:[["e5ffff",0],["87cdff",100]],escapeunique:[["fff36f",0],["dba3a6",59],["b3a4ff",80],["81beff",100]],escapeinsane:[["66e3ff",0],["7b61ff",16],["db6790",37],["fbe572",57],["42ffb7",81],["81beff",100]],
+escapeblue:[["b2c3ff",0],["7494ff",61],["5670e5",100]],archives:[["99b1ff",0],["98d5cc",17],["96ff90",26],["89c7e3",35],["85b4ff",52],["8adac2",68],["8eff86",75],["8396ff",100]],
+stairwell:[["4b4b55",0],["313136",4],["545457",30],["1d1d1d",69],["afafaf",100]],battle:[["dde6ff",0],["cbf6ff",25],["ffffff",53],["e6beff",77],["553cba",100]],
+battlecool:[["dde6ff",0],["ffffff",16],["70ffff",32],["ffec58",47],["ff93dd",68],["553cba",100]],glitchpurple:[["b264b9",0],["ff8fff",27],["943aa6",75],["903f9e",100]],vision:[["32f84f",0]],
+scary:[["ffedab",0],["ffb580",39],["c46de1",85],["9876ba",100]],scary2:[["ffe761",0],["ff7530",41],["d149e1",83],["553cba",100]],thquest:[["ffa6ea",0],["d0d3ff",100]],
+shinyred:[["ffffff",0],["ffd6d6",42],["ff6868",57],["ff4141",100]],rush:[["7d97c7",0],["836efe",100]],holiday:[["ffa4a6",0],["fffed3",39],["b7eeff",69],["b9ffa4",100]],
+holidaycool:[["ffc5c6",0],["dbcb90",20],["e9b88f",41],["b7eeff",56],["42ffb7",72],["b9ffa4",100]],escapehollow:[["ff3131",0],["8243ff",61],["384994",100]],thhard:[["ef7d69",0],["ef735d",100]],
+thadventure:[["fece92",0],["fe8c25",100]],thvoid:[["fefefe",0],["4b4b4b",100]],utg:[["ffffff",0],["f3feff",29],["a5f6ff",49],["8299ff",63],["ed888e",81],["ff6c6c",100]],
+groupmember:[["f4ffa9",0],["7caeff",50],["eec37e",100]],special:[["f4ffa9",0],["f1c5ff",30],["b6eaf5",61],["ff4e9e",100]]};
+function grad(n){var s=G[String(n||"").toLowerCase().replace(/\s+/g,"")]||G.default;
+if(s.length===1)return "#"+s[0][0];var a=/archives|stairwell/i.test(n||"")?"135deg":"180deg";
+return "linear-gradient("+a+","+s.map(function(x){return "#"+x[0]+" "+x[1]+"%"}).join(",")+")"}
+function parse(t){var out=[];t.split("\n").forEach(function(l){if(!/^\s*\{\s*BadgeId/.test(l))return;var o={},re=/(\w+)\s*=\s*("(?:[^"\\]|\\.)*"|[^,}\s]+)/g,m;
+while((m=re.exec(l))){var v=m[2];o[m[1]]=v.charAt(0)==='"'?v.slice(1,-1).replace(/\\"/g,'"'):v}
+if(o.Title)out.push(o)});return out}
+var ORDER=["General","Entities","Items","Floors","Crucifix","Challenges","Battle","Visions","Collab","Events","Legacy","Unlisted"];
+var K="doors-badges-v2",saved={},cat="all",items=[],f=document.getElementById("f");
+try{saved=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 function save(){try{localStorage.setItem(K,JSON.stringify(saved))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fix(c){return c==="Upcomming"?"Upcoming":c}
 function apply(){var v=f.value.trim().toLowerCase(),n=0,done=0;
-items.forEach(function(li){var on=!!saved[li.dataset.id];if(on)done++;
-var ok=(cat==="all"||(cat==="todo"?!on:li.dataset.cat===cat))&&li.dataset.s.indexOf(v)>-1;li.hidden=!ok;if(ok)n++;li.classList.toggle("got",on)});
+items.forEach(function(it){var on=!!saved[it.key];if(on)done++;
+var ok=(cat==="all"||(cat==="todo"?!on:it.cat===cat))&&it.s.indexOf(v)>-1;it.el.hidden=!ok;if(ok)n++;it.el.classList.toggle("got",on)});
 document.getElementById("none").hidden=n>0;
 document.getElementById("count").textContent=done+" of "+items.length+" collected";
 document.getElementById("fill").style.width=(done/items.length*100)+"%"}
-items.forEach(function(li){var c=li.querySelector("input");c.checked=!!saved[li.dataset.id];
-c.addEventListener("change",function(){if(c.checked)saved[li.dataset.id]=1;else delete saved[li.dataset.id];save();apply()})});
-f.addEventListener("input",apply);
-document.querySelectorAll(".chip").forEach(function(b){b.addEventListener("click",function(){
-document.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on");cat=b.dataset.c;apply()})});
-apply()})();
+function build(data){
+var cats={};data.forEach(function(b){var c=fix(b.Category||"Unlisted");cats[c]=(cats[c]||0)+1});
+var names=ORDER.filter(function(c){return cats[c]}).concat(Object.keys(cats).filter(function(c){return ORDER.indexOf(c)<0}));
+var ch=document.getElementById("chips");
+ch.innerHTML='<button class="chip on" data-c="all">All ('+data.length+')</button>'+names.map(function(c){return '<button class="chip" data-c="'+esc(c)+'">'+esc(c)+' ('+cats[c]+')</button>'}).join("")+'<button class="chip" data-c="todo">Not collected</button>';
+ch.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;ch.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on");cat=b.dataset.c;apply()});
+data.forEach(function(b){var c=fix(b.Category||"Unlisted"),key=c+"|"+b.Title,g=b.Guide&&b.Guide!=="N/A"?b.Guide:"No details yet.",desc=b.Desc&&b.Desc!=="N/A"?b.Desc:"";
+var li=document.createElement("li");li.className="badge";
+li.innerHTML='<label><input type="checkbox"><span class="medal" style="background:'+grad(b.Gradient)+'" aria-hidden="true"></span><span class="txt"><b>'+esc(b.Title)+'</b><span class="how">'+esc(g)+'</span>'+(desc?'<em>'+esc(desc)+'</em>':'')+'<span class="meta">'+esc(c)+'</span></span></label>';
+var cb=li.querySelector("input");cb.checked=!!saved[key];
+cb.addEventListener("change",function(){if(cb.checked)saved[key]=1;else delete saved[key];save();apply()});
+list.appendChild(li);items.push({key:key,cat:c,el:li,s:(b.Title+" "+g+" "+desc).toLowerCase()})});
+f.addEventListener("input",apply);apply()}
+fetch("badges.txt").then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var d=parse(t);if(!d.length)throw 0;build(d)}).catch(function(){
+document.getElementById("count").textContent="Could not load badges.txt. Make sure it is uploaded next to badges.html and holds the badge list."});
+})();

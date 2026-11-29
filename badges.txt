@@ -1,0 +1,3 @@
+-- Replace everything in this file with your full badge list (the lines starting with { BadgeId = ... }).
+	{ BadgeId = 2127715318, Title = "Welcome", Desc = "Enjoy your stay!", Guide = "Join for the first time.", Category = "General", Progress = true, FalseProgress = true },
+	{ BadgeId = 2127965932, Title = "Out Of My Way", Desc = "I'm walkin' here!", Guide = "Successfully survive Rush.", Category = "Entities", Progress = true, Gradient = "survive", FalseProgress = true },
