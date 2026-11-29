@@ -38,7 +38,7 @@ ch.innerHTML='<button class="chip on" data-c="all">All ('+data.length+')</button
 ch.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;ch.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on");cat=b.dataset.c;apply()});
 data.forEach(function(b){var c=fix(b.Category||"Unlisted"),key=c+"|"+b.Title,g=b.Guide&&b.Guide!=="N/A"?b.Guide:"No details yet.",desc=b.Desc&&b.Desc!=="N/A"?b.Desc:"";
 var li=document.createElement("li");li.className="badge";
-li.innerHTML='<label><input type="checkbox"><span class="medal" style="background:'+grad(b.Gradient)+'" aria-hidden="true"></span><span class="txt"><b>'+esc(b.Title)+'</b><span class="how">'+esc(g)+'</span>'+(desc?'<em>'+esc(desc)+'</em>':'')+'<span class="meta">'+esc(c)+'</span></span></label>';
+li.innerHTML='<label><input type="checkbox"><span class="medal" style="background:'+grad(b.Gradient)+'" aria-hidden="true"></span><span class="txt"><b>'+esc(b.Title)+'</b><span class="how">'+esc(g)+'</span>'+(desc?'<em>'+esc(desc)+'</em>':'')+'<span class="meta">'+esc(c)+(Number(b.BadgeId)>1000?' · <a href="https://www.roblox.com/badges/'+Number(b.BadgeId)+'" target="_blank" rel="noopener">View on Roblox</a>':'')+'</span></span></label>';
 var cb=li.querySelector("input");cb.checked=!!saved[key];
 cb.addEventListener("change",function(){if(cb.checked)saved[key]=1;else delete saved[key];save();apply()});
 list.appendChild(li);items.push({key:key,cat:c,el:li,s:(b.Title+" "+g+" "+desc).toLowerCase()})});
