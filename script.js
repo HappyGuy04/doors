@@ -43,6 +43,6 @@ var cb=li.querySelector("input");cb.checked=!!saved[key];
 cb.addEventListener("change",function(){if(cb.checked)saved[key]=1;else delete saved[key];save();apply()});
 list.appendChild(li);items.push({key:key,cat:c,el:li,s:(b.Title+" "+g+" "+desc).toLowerCase()})});
 f.addEventListener("input",apply);apply()}
-fetch("badges.txt").then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var d=parse(t);if(!d.length)throw 0;build(d)}).catch(function(){
+fetch("badges.txt",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var d=parse(t);if(!d.length)throw 0;build(d)}).catch(function(){
 document.getElementById("count").textContent="Could not load badges.txt. Make sure it is uploaded next to badges.html and holds the badge list."});
 })();
