@@ -28,9 +28,8 @@ a{color:var(--brass)}a:focus-visible,button:focus-visible,input:focus-visible+.m
 .list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(20rem,1fr));gap:.7rem}.badge[hidden]{display:none}
 .badge label{display:flex;height:100%;gap:1rem;align-items:flex-start;background:var(--wall);border:1px solid var(--line);border-left:4px solid var(--line);padding:1rem 1.1rem;cursor:pointer}
 .badge.got label{border-left-color:var(--brass)}.badge input{position:absolute;opacity:0}
-.medal{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;border:2px solid rgba(0,0,0,.35);display:grid;place-items:center;filter:grayscale(1);opacity:.5;transition:filter .3s,opacity .3s}
+.medal{--inset:12%;position:relative;display:block;flex:none;width:3.6rem;height:3.6rem;border-radius:50%;filter:grayscale(1);opacity:.5;transition:filter .3s,opacity .3s}
 .badge.got .medal{filter:none;opacity:1}
-.badge.got .medal::after{content:"";width:.5rem;height:.95rem;border:solid #1a110c;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .txt{display:grid;gap:.15rem;min-width:0}.txt b{font:700 1.15rem Fraunces,serif;overflow-wrap:anywhere}.txt em{color:var(--dim);font-size:.95rem}.meta{color:var(--dim);font-size:.85rem}
 .badge.got b{color:var(--brass)}#none{color:var(--dim)}
 footer{border-top:1px solid var(--line);padding:1.5rem clamp(1rem,4vw,3rem);color:var(--dim);font-size:.9rem}
@@ -51,3 +50,10 @@ a.t::after{content:"";position:absolute;inset:0}a.t:hover{text-decoration:underl
 .txt .t{justify-self:start}
 a.t:hover{text-decoration-color:var(--paper)}
 .txt em{font-style:normal;font-size:.9rem}
+
+/* icon + gradient ring */
+.medal:not(.hasimg)::before{content:"";position:absolute;inset:var(--inset);border-radius:50%;background:var(--g)}
+.medal .ic{position:absolute;left:var(--inset);top:var(--inset);width:calc(100% - 2*var(--inset));height:calc(100% - 2*var(--inset));border-radius:50%;object-fit:cover}
+.medal .ic[hidden]{display:none}
+.medal .ring{position:absolute;inset:0;background:var(--g);-webkit-mask:url(progressfalse.png) center/100% 100% no-repeat;mask:url(progressfalse.png) center/100% 100% no-repeat}
+.medal .ring.p{-webkit-mask-image:url(progress.png);mask-image:url(progress.png)}
