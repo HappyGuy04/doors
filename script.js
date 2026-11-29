@@ -13,7 +13,7 @@ holidaycool:[["ffc5c6",0],["dbcb90",20],["e9b88f",41],["b7eeff",56],["42ffb7",72
 thadventure:[["fece92",0],["fe8c25",100]],thvoid:[["fefefe",0],["4b4b4b",100]],utg:[["ffffff",0],["f3feff",29],["a5f6ff",49],["8299ff",63],["ed888e",81],["ff6c6c",100]],
 groupmember:[["f4ffa9",0],["7caeff",50],["eec37e",100]],special:[["f4ffa9",0],["f1c5ff",30],["b6eaf5",61],["ff4e9e",100]]};
 function grad(n){var s=G[String(n||"").toLowerCase().replace(/\s+/g,"")]||G.default;
-if(s.length===1)return "#"+s[0][0];var a=/archives|stairwell/i.test(n||"")?"45deg":"90deg";
+if(s.length===1)return "#"+s[0][0];var a=/archives|stairwell/i.test(n||"")?"135deg":"180deg";
 return "linear-gradient("+a+","+s.map(function(x){return "#"+x[0]+" "+x[1]+"%"}).join(",")+")"}
 function parse(t){var out=[];t.split("\n").forEach(function(l){if(!/^\s*\{\s*BadgeId/.test(l))return;var o={},re=/(\w+)\s*=\s*("(?:[^"\\]|\\.)*"|[^,}\s]+)/g,m;
 while((m=re.exec(l))){var v=m[2];o[m[1]]=v.charAt(0)==='"'?v.slice(1,-1).replace(/\\"/g,'"'):v}
