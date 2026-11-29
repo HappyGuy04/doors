@@ -36,17 +36,18 @@ document.getElementById("fill").style.width=(done/items.length*100)+"%"}
 function say(t){document.getElementById("who-msg").textContent=t}
 function j(u,o){return fetch(u,o).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
 function getUser(q){if(/^\d+$/.test(q))return Promise.resolve({id:q,name:"User "+q});
-return j(API.users+"/v1/usernames/users",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({usernames:[q],excludeBannedUsers:false})}).then(function(r){var u=r.data&&r.data[0];if(!u)throw new Error("nouser");return {id:String(u.id),name:u.name}})}
+return j(API.users+"/v1/usernames/users",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({usernames:[q],excludeBannedUsers:false})}).then(function(r){var u=r.data&&r.data[0];if(!u)throw new Error("nouser");return {id:String(u.id),name:u.name}}).catch(function(e){if(e&&e.message==="nouser")throw e;
+return j(API.users+"/v1/users/search?keyword="+encodeURIComponent(q)+"&limit=10").then(function(r){var l=(r.data||[]).filter(function(x){return String(x.name).toLowerCase()===q.toLowerCase()});if(!l.length)throw new Error("nouser");return {id:String(l[0].id),name:l[0].name}})})}
 function owned(uid,ids){var ch=[];for(var i=0;i<ids.length;i+=100)ch.push(ids.slice(i,i+100));
 return Promise.all(ch.map(function(c){return j(API.badges+"/v1/users/"+uid+"/badges/awarded-dates?badgeIds="+c.join(","))})).then(function(rs){var s={};rs.forEach(function(r){(r.data||[]).forEach(function(d){s[String(d.badgeId)]=1})});return s})}
 function ownedPaged(uid){var s={};function page(c,n){return j(API.badges+"/v1/users/"+uid+"/badges?limit=100&sortOrder=Asc"+(c?"&cursor="+encodeURIComponent(c):"")).then(function(r){(r.data||[]).forEach(function(d){s[String(d.id)]=1});return r.nextPageCursor&&n<60?page(r.nextPageCursor,n+1):s})}return page("",0)}
 function check(){var q=document.getElementById("who").value.trim();if(!q)return say("Enter a Roblox username or user ID.");
 var ids=[],seen={};items.forEach(function(it){if(it.id&&!seen[it.id]){seen[it.id]=1;ids.push(it.id)}});
-say("Checking…");
-getUser(q).then(function(u){return owned(u.id,ids).catch(function(){return ownedPaged(u.id)}).then(function(s){var n=0,t=0;
+var stg="looking up the username";say("Checking…");
+getUser(q).then(function(u){stg="reading the badge list";return owned(u.id,ids).catch(function(){return ownedPaged(u.id)}).then(function(s){var n=0,t=0;
 items.forEach(function(it){if(!it.id)return;t++;if(s[it.id]){saved[it.key]=1;n++}else delete saved[it.key]});
 save();apply();say(u.name+" has "+n+" of the "+t+" badges that can be checked. Badges without a Roblox ID can't be checked and were left alone.")})})
-.catch(function(e){say(e&&e.message==="nouser"?"No Roblox user found with that name.":(WORKER?"Could not reach Roblox ("+(e&&e.message||"network error")+"). The lookup service may be busy or blocked.":"The Roblox lookup isn't set up yet. The site owner needs to deploy worker.js and put its URL in WORKER at the top of script.js."))})}
+.catch(function(e){say(e&&e.message==="nouser"?"No Roblox user found with that name.":(WORKER?"Could not reach Roblox while "+stg+" ("+(e&&e.message||"network error")+"). The lookup service may be busy or blocked.":"The Roblox lookup isn't set up yet. The site owner needs to deploy worker.js and put its URL in WORKER at the top of script.js."))})}
 var IK="doors-icons-v1",icons={};try{icons=JSON.parse(localStorage.getItem(IK)||"{}")}catch(e){}
 function chunk(a,n){var r=[];for(var i=0;i<a.length;i+=n)r.push(a.slice(i,i+n));return r}
 function thumbs(path,param,ids){return Promise.all(chunk(ids,100).map(function(c){return j(API.thumbs+path+"?"+param+"="+c.join(",")+"&size=150x150&format=Png&isCircular=false")})).then(function(rs){var m={};rs.forEach(function(r){(r.data||[]).forEach(function(d){if(d.imageUrl&&d.state==="Completed")m[String(d.targetId)]=d.imageUrl})});return m})}
