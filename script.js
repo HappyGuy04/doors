@@ -30,7 +30,7 @@ items.forEach(function(it){var on=!!saved[it.key];if(on)done++;if(it.gold){gt++;
 var ok=(cat==="all"||(cat==="todo"?!on:cat==="gold"?it.gold:it.cat===cat))&&it.s.indexOf(v)>-1;it.el.hidden=!ok;if(ok)n++;it.el.classList.toggle("got",on)});
 document.getElementById("none").hidden=n>0;
 document.getElementById("count").textContent=done+" of "+items.length+" collected";
-document.getElementById("gold").textContent="Gold star badges: "+gd+" of "+gt;
+document.getElementById("gold").textContent="Progress badges: "+gd+" of "+gt;
 document.getElementById("fill").style.width=(done/items.length*100)+"%"}
 function say(t){document.getElementById("who-msg").textContent=t}
 function j(u,o){return fetch(u,o).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
@@ -51,11 +51,11 @@ data=data.filter(function(b){return b.Hidden!=="true"});
 var cats={};data.forEach(function(b){var c=fix(b.Category||"Unlisted");cats[c]=(cats[c]||0)+1});
 var names=ORDER.filter(function(c){return cats[c]}).concat(Object.keys(cats).filter(function(c){return ORDER.indexOf(c)<0}));
 var ch=document.getElementById("chips");
-ch.innerHTML='<button class="chip on" data-c="all">All ('+data.length+')</button>'+names.map(function(c){return '<button class="chip" data-c="'+esc(c)+'">'+esc(c)+' ('+cats[c]+')</button>'}).join("")+'<button class="chip" data-c="gold">★ Gold star</button><button class="chip" data-c="todo">Not collected</button>';
+ch.innerHTML='<button class="chip on" data-c="all">All ('+data.length+')</button>'+names.map(function(c){return '<button class="chip" data-c="'+esc(c)+'">'+esc(c)+' ('+cats[c]+')</button>'}).join("")+'<button class="chip" data-c="gold">★ Progress</button><button class="chip" data-c="todo">Not collected</button>';
 ch.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;ch.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on");cat=b.dataset.c;apply()});
 data.forEach(function(b){var c=fix(b.Category||"Unlisted"),key=c+"|"+b.Title,g=b.Guide&&b.Guide!=="N/A"?b.Guide:"No details yet.",desc=b.Desc&&b.Desc!=="N/A"?b.Desc:"",gold=b.Progress==="true",id=Number(b.BadgeId)>1000?String(b.BadgeId):"";
 var li=document.createElement("li");li.className="badge";
-li.innerHTML='<div class="card">'+(gold?'<span class="star" title="Counts toward the gold star">★</span>':'')+'<label class="tick"><input type="checkbox" aria-label="Collected: '+esc(b.Title)+'"><span class="medal" style="background:'+grad(b.Gradient)+'" aria-hidden="true"></span></label><span class="txt">'+(id?'<a class="t" href="https://www.roblox.com/badges/'+id+'" target="_blank" rel="noopener">'+esc(b.Title)+'</a>':'<b class="t">'+esc(b.Title)+'</b>')+'<span class="how">'+esc(g)+'</span>'+(desc?'<em>'+esc(desc)+'</em>':'')+'<span class="meta">'+esc(c)+'</span></span></div>';
+li.innerHTML='<div class="card">'+(gold?'<span class="star" title="Counts toward your progress">★</span>':'')+'<label class="tick"><input type="checkbox" aria-label="Collected: '+esc(b.Title)+'"><span class="medal" style="background:'+grad(b.Gradient)+'" aria-hidden="true"></span></label><span class="txt">'+(id?'<a class="t" href="https://www.roblox.com/badges/'+id+'" target="_blank" rel="noopener">'+esc(b.Title)+'</a>':'<b class="t">'+esc(b.Title)+'</b>')+'<span class="how">'+esc(g)+'</span>'+(desc?'<em>'+esc(desc)+'</em>':'')+'<span class="meta">'+esc(c)+'</span></span></div>';
 var cb=li.querySelector("input");cb.checked=!!saved[key];
 cb.addEventListener("change",function(){if(cb.checked)saved[key]=1;else delete saved[key];save();apply()});
 list.appendChild(li);items.push({key:key,cat:c,el:li,id:id,gold:gold,s:(b.Title+" "+g+" "+desc).toLowerCase()})});
